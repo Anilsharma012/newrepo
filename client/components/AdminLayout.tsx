@@ -192,6 +192,7 @@ const menuItems: MenuItem[] = [
       { id: "feature-section", label: "Feature Section", icon: Star },
     ],
   },
+  { id: "new-projects", label: "New Projects", icon: Layers },
   {
     id: "locations",
     label: "Place/Location Management",
