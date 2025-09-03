@@ -227,6 +227,40 @@ export interface OsListing {
   updatedAt?: Date;
 }
 
+// New Projects Models
+export interface NpCategory {
+  _id?: string;
+  slug: string;
+  name: string;
+  description?: string;
+  active: boolean;
+  sortOrder: number;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface NpSubcategory {
+  _id?: string;
+  category: string; // slug reference to NpCategory
+  slug: string;
+  name: string;
+  description?: string;
+  active: boolean;
+  sortOrder: number;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface NpBanner {
+  _id?: string;
+  title: string;
+  imageUrl: string;
+  link: string;
+  isActive: boolean;
+  sortOrder: number;
+  createdAt: Date;
+}
+
 // Custom Field Types
 export interface CustomField {
   _id?: string;
