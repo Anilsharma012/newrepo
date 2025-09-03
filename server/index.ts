@@ -89,6 +89,25 @@ import {
   getOsListings,
 } from "./routes/os-public";
 
+// New Projects routes
+import {
+  getNpCategories,
+  getNpSubcategories,
+  getNpBanners,
+  adminGetNpCategories,
+  adminCreateNpCategory,
+  adminUpdateNpCategory,
+  adminDeleteNpCategory,
+  adminGetNpSubcategories,
+  adminCreateNpSubcategory,
+  adminUpdateNpSubcategory,
+  adminDeleteNpSubcategory,
+  adminGetNpBanners,
+  adminCreateNpBanner,
+  adminUpdateNpBanner,
+  adminDeleteNpBanner,
+} from "./routes/new-projects";
+
 import osImportRoutes from "./routes/osImport";
 import { getPublicSettings } from "./routes/settings-public";
 import {
