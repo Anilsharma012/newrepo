@@ -5,17 +5,25 @@ import NPSubcategoriesManagement from "./NPSubcategoriesManagement";
 import NPBannersManagement from "./NPBannersManagement";
 import { Layers, List, Image as ImageIcon } from "lucide-react";
 
-interface Props { activeTab?: string }
+interface Props {
+  activeTab?: string;
+}
 
-export default function NewProjectsManagement({ activeTab: initial = "categories" }: Props) {
+export default function NewProjectsManagement({
+  activeTab: initial = "categories",
+}: Props) {
   const [activeTab, setActiveTab] = useState(initial);
   useEffect(() => setActiveTab(initial), [initial]);
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">New Projects Management</h1>
-        <p className="text-gray-600">Manage New Projects categories, subcategories and banners</p>
+        <h1 className="text-3xl font-bold text-gray-900">
+          New Projects Management
+        </h1>
+        <p className="text-gray-600">
+          Manage New Projects categories, subcategories and banners
+        </p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
