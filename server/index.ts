@@ -1299,6 +1299,87 @@ export function createServer() {
     }
   });
 
+  // New Projects - Public APIs
+  app.get("/api/np/categories", getNpCategories);
+  app.get("/api/np/subcategories", getNpSubcategories);
+  app.get("/api/np/banners", getNpBanners);
+
+  // New Projects - Admin APIs
+  app.get(
+    "/api/admin/np/categories",
+    authenticateToken,
+    requireAdmin,
+    adminGetNpCategories,
+  );
+  app.post(
+    "/api/admin/np/categories",
+    authenticateToken,
+    requireAdmin,
+    adminCreateNpCategory,
+  );
+  app.put(
+    "/api/admin/np/categories/:categoryId",
+    authenticateToken,
+    requireAdmin,
+    adminUpdateNpCategory,
+  );
+  app.delete(
+    "/api/admin/np/categories/:categoryId",
+    authenticateToken,
+    requireAdmin,
+    adminDeleteNpCategory,
+  );
+
+  app.get(
+    "/api/admin/np/subcategories",
+    authenticateToken,
+    requireAdmin,
+    adminGetNpSubcategories,
+  );
+  app.post(
+    "/api/admin/np/subcategories",
+    authenticateToken,
+    requireAdmin,
+    adminCreateNpSubcategory,
+  );
+  app.put(
+    "/api/admin/np/subcategories/:subcategoryId",
+    authenticateToken,
+    requireAdmin,
+    adminUpdateNpSubcategory,
+  );
+  app.delete(
+    "/api/admin/np/subcategories/:subcategoryId",
+    authenticateToken,
+    requireAdmin,
+    adminDeleteNpSubcategory,
+  );
+
+  app.get(
+    "/api/admin/np/banners",
+    authenticateToken,
+    requireAdmin,
+    adminGetNpBanners,
+  );
+  app.post(
+    "/api/admin/np/banners",
+    authenticateToken,
+    requireAdmin,
+    adminCreateNpBanner,
+  );
+  app.put(
+    "/api/admin/np/banners/:bannerId",
+    authenticateToken,
+    requireAdmin,
+    adminUpdateNpBanner,
+  );
+  app.delete(
+    "/api/admin/np/banners/:bannerId",
+    authenticateToken,
+    requireAdmin,
+    adminDeleteNpBanner,
+  );
+
   // App routes
   app.get("/api/app/info", getAppInfo);
   app.get("/api/app/download", downloadAPK);
